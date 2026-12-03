@@ -358,6 +358,8 @@ further down in this file.
                       dracula-theme
                       eldoc
                       elixir-ts-mode
+                      embark
+                      embark-consult
                       expand-region
                       flycheck
                       golden-ratio
@@ -908,6 +910,25 @@ Marginalia enriches the candidates list, in the minibuffer, with key binding and
   (marginalia-mode))
 #+end_src
 
+
+*** Embark
+
+[[https://github.com/oantolin/embark][Embark]] provides context actions on the candidate at point — in the minibuffer or
+anywhere in a buffer.  For example, with a file candidate you can open it, copy
+its path, or run ~rg~ on its directory; with a symbol you can jump to its
+definition or evaluate it.
+
+#+begin_src emacs-lisp
+(use-package embark
+  :ensure t
+  :bind (("C-." . embark-act)
+         ("C-h B" . embark-bindings)))
+
+(use-package embark-consult
+  :ensure t
+  :after (embark consult)
+  :hook (embark-collect-mode . consult-preview-at-point-mode))
+#+end_src
 
 *** Imenu
 
