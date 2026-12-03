@@ -910,6 +910,33 @@ Marginalia enriches the candidates list, in the minibuffer, with key binding and
   (marginalia-mode))
 #+end_src
 
+*** Consult
+
+[[https://github.com/minad/consult][Consult]] provides useful commands built on top of the completion system:
+asynchronous search (~consult-ripgrep~, ~consult-grep~), buffer switching
+(~consult-buffer~), navigation (~consult-line~, ~consult-imenu~) and more.  It
+is the natural companion of Vertico and completes what Ido doesn't cover.
+
+#+begin_src emacs-lisp
+(use-package consult
+  :ensure t
+  :bind (("C-x b" . consult-buffer)
+         ("M-y" . consult-yank-pop)
+         ("C-c s" . consult-ripgrep)
+         ("C-c i" . consult-imenu))
+  :custom
+  (consult-buffer-sources '(consult-source-buffer
+                            consult-source-hidden-buffer
+                            consult-source-modified-buffer
+                            consult-source-other-buffer
+                            ; consult-source-recent-file
+                            ; consult-source-buffer-register
+                            ; consult-source-file-register
+                            ; consult-source-bookmark
+                            consult-source-project-buffer-hidden
+                            consult-source-project-recent-file-hidden
+                            consult-source-project-root-hidden)))
+#+end_src
 
 *** Embark
 
@@ -1382,6 +1409,10 @@ file) and ag like (search many files) tools. It's fast and versatile and written
 in Rust.
 
 This configuration was taken from https://gitlab.com/protesilaos/dotfiles/.
+
+Note: ~consult-ripgrep~ (~C-c s~) covers quick, transient searches.  The ~rg~
+package is better suited for long-lived, multi-file search-and-replace
+sessions (combine it with ~wgrep~), so both are kept.
 
 #+BEGIN_SRC emacs-lisp
 (use-package rg
