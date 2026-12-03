@@ -909,6 +909,48 @@ Marginalia enriches the candidates list, in the minibuffer, with key binding and
 #+end_src
 
 
+*** Imenu
+
+[[info:emacs#imenu][Imenu]] produces menus for accessing locations in documents.  It can be accessed
+with ~M-g i~.
+
+Sort candidates alphabetically.  This advice, which applies the sorting
+recursively, is needed because ~imenu-sort-function~ only sorts the top level.
+
+#+begin_src emacs-lisp
+(setq imenu-sort-function 'imenu--sort-by-name)
+
+(defun bj:imenu--sort-deep (alist)
+  "Recursively sort ALIST entries with `imenu--sort-by-name'."
+  (mapcar (lambda (entry)
+            (if (imenu--subalist-p entry)
+                (cons (car entry)
+                      (bj:imenu--sort-deep (cdr entry)))
+              entry))
+          (sort alist #'imenu--sort-by-name)))
+
+(advice-add 'imenu--make-index-alist :filter-return #'bj:imenu--sort-deep)
+#+end_src
+
+But for Org-mode and Markdown the order of candidates is important.
+
+#+begin_src emacs-lisp
+(add-hook 'org-mode-hook      (lambda () (setq-local imenu-sort-function nil)))
+(add-hook 'markdown-mode-hook (lambda () (setq-local imenu-sort-function nil)))
+(add-hook 'gfm-mode-hook      (lambda () (setq-local imenu-sort-function nil)))
+#+end_src
+
+Add Imenu to the menubar.
+
+#+begin_src emacs-lisp
+(add-hook 'org-mode-hook
+          (lambda () (imenu-add-to-menubar "Imenu")))
+(add-hook 'markdown-mode-hook
+          (lambda () (imenu-add-to-menubar "Imenu")))
+(add-hook 'gfm-mode-hook
+          (lambda () (imenu-add-to-menubar "Imenu")))
+#+end_src
+
 ** Code completion
 
 *** Company
