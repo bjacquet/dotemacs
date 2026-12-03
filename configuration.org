@@ -1673,6 +1673,10 @@ Configuration specific to programming.
     #+begin_src emacs-lisp
 (use-package eglot
   :ensure t
+  :custom
+  (eglot-autoshutdown t)
+  (eglot-events-buffer-config 0)      ; less noise; raise when debugging
+  (eglot-code-action-indications nil)
   :bind (:map eglot-mode-map
          ("C-c c a" . eglot-code-actions)
          ("C-c c o" . eglot-code-action-organize-imports)
