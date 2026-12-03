@@ -752,16 +752,6 @@ By default on Emacs, weeks begin on Sunday.  To make them begin on Monday instea
 
 Package configuration common to all systems.
 
-** Code completion
-
-*** Company
-
-    #+begin_src emacs-lisp
-(use-package company
-  :ensure t
-  )
-    #+end_src
-
 ** Avy
 
 [[https://github.com/abo-abo/avy][Avy]] is one of the lesser known Emacs features and one which has proven, over time, to be a real [[https://karthinks.com/software/avy-can-do-anything/][powerhouse]].
@@ -916,6 +906,15 @@ Marginalia enriches the candidates list, in the minibuffer, with key binding and
   (marginalia-align 'right)
   :init
   (marginalia-mode))
+#+end_src
+
+
+** Code completion
+
+*** Company
+
+#+begin_src emacs-lisp
+(use-package company :ensure t)
 #+end_src
 
 ** Darkroom
