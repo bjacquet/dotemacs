@@ -362,6 +362,7 @@ further down in this file.
                       embark-consult
                       expand-region
                       flycheck
+                      flymake-shellcheck
                       golden-ratio
                       handlebars-mode
                       handlebars-sgml-mode
