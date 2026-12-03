@@ -1466,15 +1466,24 @@ This function is meant to be mapped to a key in `rg-mode-map'."
 
    ~C-s-l~ spellchecks a buffer.
 
-   #+begin_src emacs-lisp
+*** Flyspell
+
+The following key-bindings are available globally.
+
+~C-s-k~ spellchecks a region.
+
+~C-s-l~ spellchecks a buffer.
+
+#+begin_src emacs-lisp
 (use-package flyspell
+  :ensure nil
   :diminish flyspell-mode
   :config
   (add-hook 'prog-mode-hook 'flyspell-prog-mode)
   (add-hook 'text-mode-hook 'flyspell-mode))
-   #+end_src
+#+end_src
 
-   See the [[info:emacs#Spelling][emacs#Spelling]] for more info.
+See the [[info:emacs#Spelling][emacs#Spelling]] for more info.
 
 ** Treemacs
 
