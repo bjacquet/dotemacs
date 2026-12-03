@@ -707,6 +707,37 @@ Definition of the mode line.
                 ))
 #+end_src
 
+
+In order to always see the date and clock I'm replacing repeating spaces with a
+single space.
+
+#+begin_src emacs-lisp
+(setq mode-line-compact 'long)
+#+end_src
+
+With ~'long~ it only affects mode lines that are wider than the currently
+selected window.
+
+*** Diminish
+
+[[https://github.com/emacsmirror/diminish][Diminish]] is a minor mode that hides, or abbreviates, the minor mode lighter from
+being displayed in the modeline.
+
+#+begin_src emacs-lisp
+(use-package diminish :ensure t)
+#+end_src
+
+Now we can use ~(diminish 'package-mode)~ or from within ~use-package~ [[info:use-package#diminish][use-package]].
+
+Hide minor modes that don't have a ~use-package~ configuration.
+
+#+begin_src emacs-lisp
+(diminish 'auto-revert-mode)
+(diminish 'undo-tree-mode)
+(diminish 'whitespace-mode)
+(diminish 'text-scale-mode)
+#+end_src
+
 ** Calendar week start day
 
 By default on Emacs, weeks begin on Sunday.  To make them begin on Monday instead, set the variable
@@ -1276,6 +1307,7 @@ I've been using [[https://github.com/emacsorphanage/pager/blob/master/pager.el][
 #+begin_src emacs-lisp
 (use-package projectile
   :ensure t
+  :diminish projectile-mode
   :config
   (projectile-mode +1)
   (setq projectile-completion-system 'ido))
@@ -1343,6 +1375,7 @@ This function is meant to be mapped to a key in `rg-mode-map'."
 
    #+begin_src emacs-lisp
 (use-package flyspell
+  :diminish flyspell-mode
   :config
   (add-hook 'prog-mode-hook 'flyspell-prog-mode)
   (add-hook 'text-mode-hook 'flyspell-mode))
@@ -1759,6 +1792,7 @@ The [[https://docs.astral.sh/ty/editors/#emacs][configuration]] for Eglot:
 #+begin_src emacs-lisp
 (use-package smartparens
   :ensure t
+  :diminish smartparens-mode
   :config
   (require 'smartparens-config)
   (require 'smartparens-ruby)
@@ -1895,6 +1929,7 @@ Recomended configuration for **TSX** files:
    #+begin_src emacs-lisp
 (use-package yasnippet
   :ensure t
+  :diminish yas-minor-mode
   :config
   (yas-global-mode 1))
 
@@ -2093,7 +2128,6 @@ This won't work out of the box. One needs to install fonts ~M-x all-the-icons-in
   :config
   (add-hook 'dired-mode-hook 'all-the-icons-dired-mode))
 #+end_src
-
 
 ** Smart Mode Line
 
@@ -2342,6 +2376,7 @@ Configurations specific to the workplace.
 #+BEGIN_SRC emacs-lisp
 (use-package org-fancy-priorities
   :ensure t
+  :diminish org-fancy-priorities-mode
   :hook
   (org-mode . org-fancy-priorities-mode)
   :config
@@ -2430,6 +2465,7 @@ The following key-bindings are available globally.
 ~C-c l~ stores the current file path and point position and makes it accessible when inserting links in a org file with ~C-c C-l~.
 
 ~C-s-a~ close all windows and open the Dashboard.
+
 
 * Launch something after loading?
 
