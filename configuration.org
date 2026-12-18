@@ -1650,7 +1650,7 @@ Moves the cursor to the windown number /#/ with ~M-#~.
 
 ** Whitespace
 
-Customisation to the Whitespace mode `M-x whitespace-mode`
+Customisation to the Whitespace mode ~M-x whitespace-mode~.
 
 #+begin_src emacs-lisp
 (setq whitespace-style
@@ -1659,7 +1659,9 @@ Customisation to the Whitespace mode `M-x whitespace-mode`
               tab-mark
               space-before-tab
               trailing)))
-(global-whitespace-mode 1)
+
+(add-hook 'prog-mode-hook 'whitespace-mode)
+(add-hook 'text-mode-hook 'whitespace-mode)
 
 (setq-default indicate-empty-lines t)
 #+end_src
