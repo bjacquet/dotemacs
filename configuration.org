@@ -67,7 +67,9 @@ Don't think it's very useful these days.
 #+begin_src emacs-lisp
 (defun bj:open-user-init-file ()
   (interactive)
-  (find-file user-init-file))
+  (find-file (expand-file-name
+              (concat *emacs-repo-dir*
+                      "configuration.org"))))
 #+end_src
 
 ** bj:kill-most-buffers
